@@ -1,0 +1,26 @@
+title: Linux Bash Reverse Shell Execution
+id: 4d5e6f7a-8b9c-0123-def1-234567890123
+status: experimental
+description: Detects common Linux reverse shell patterns using /dev/tcp, netcat, or python sockets in process logs.
+author: Your Name
+date: 2026/12/16
+references:
+    - https://mitre.org
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        message|contains:
+            - '/dev/tcp/'
+            - 'bash -i >&'
+            - 'nc -e /bin/'
+            - 'python -c'
+            - 'mkfifo /tmp/'
+    condition: selection
+falsepositives:
+    - Legitimate network troubleshooting scripts using /dev/tcp
+level: high

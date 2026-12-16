@@ -1,0 +1,24 @@
+title: Linux SSH Brute Force Attempt
+id: 8a1b2c3d-4e5f-6789-abcd-ef0123456789
+status: experimental
+description: Detects multiple failed SSH login attempts on a Linux system, indicating a potential brute-force attack.
+author: Your Name
+date: 2026/12/16
+references:
+    - https://mitre.org
+tags:
+    - attack.credential_access
+    - attack.t1110
+logsource:
+    product: linux
+    service: auth
+detection:
+    selection:
+        message|contains:
+            - 'Failed password for'
+            - 'Invalid user'
+    condition: selection
+falsepositives:
+    - Users mistyping their password multiple times
+    - Automated scripts with outdated SSH keys
+level: medium

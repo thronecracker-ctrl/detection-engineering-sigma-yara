@@ -1,0 +1,26 @@
+title: Linux Log Clearing or History Tampering
+id: 3c4d5e6f-7a8b-9012-cdef-123456789012
+status: experimental
+description: Detects commands used to clear bash history or wipe Linux system logs to cover attacker tracks.
+author: Your Name
+date: 2026/12/16
+references:
+    - https://mitre.org
+tags:
+    - attack.defense_evasion
+    - attack.t1070.002
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        message|contains:
+            - 'history -c'
+            - 'rm -rf /var/log'
+            - 'truncate -s 0 /var/log'
+            - 'echo "" > /var/log'
+            - 'unset HISTFILE'
+    condition: selection
+falsepositives:
+    - System administrators manually rotating or cleaning up old log files
+level: high

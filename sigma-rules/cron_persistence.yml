@@ -1,0 +1,29 @@
+title: Linux Suspicious Cron Job Persistence
+id: 2b3c4d5e-6f7a-8901-bcde-f12345678901
+status: experimental
+description: Detects modification of cron jobs or suspicious downloads inside cron tasks, commonly used by attackers for persistence on Linux.
+author: Your Name
+date: 2026/12/16
+references:
+    - https://mitre.org
+tags:
+    - attack.persistence
+    - attack.t1053.003
+logsource:
+    product: linux
+    service: syslog
+detection:
+    selection:
+        message|contains:
+            - 'CRON'
+            - 'crontab'
+    keywords:
+        message|contains:
+            - 'REPLACE'
+            - 'wget'
+            - 'curl'
+            - '/dev/tcp'
+    condition: selection and keywords
+falsepositives:
+    - System administrators updating legitimate scheduled maintenance tasks
+level: medium
